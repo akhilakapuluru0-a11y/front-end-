@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <a href="https://www.google.com/"target="_blank"title="google">google</a>
+  <button><a href="c:\Users\DELL\Downloads\RAMYA .pdf">download</a></button>
+  <a href="mail to:akhilakapuluru0@gmail.com">send mail</a>
+  <img src="c:\Users\DELL\OneDrive\Pictures\karlapudi.jpg">
+  <audio src="c:\Users\DELL\Downloads\Chilako Chikkave - SenSongsMp3.Co.mp3"controls muted></audio>
+  <video src="C:\Users\pchan\Downloads\video.mp4" controls muted style="width:60%"></video>"
+</body>
+</html>

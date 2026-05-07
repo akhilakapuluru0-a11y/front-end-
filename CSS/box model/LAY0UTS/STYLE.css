@@ -1,0 +1,127 @@
+
+.header{
+   display: flex;
+   align-items: center;
+}
+.letters{
+   display: flex;
+   margin-left: 400px;
+   text-decoration: none;
+   color: white;
+}
+.image{
+    display:flex;
+    justify-content:end;
+    height:100px;
+    width:100px;
+    margin-left:30px ;
+}
+.btn{
+ background-color:black;
+ color:white;
+ border-radius:20px;
+ padding:10px;
+ margin-right:60%;
+ 
+}
+.ak{
+    background-color: purple;
+    border-radius:15px;
+    padding:5px;
+    width:150px;
+}
+   .image{
+    display:flex;
+    justify-content:end;
+    height: 100;
+    width: 100px;
+    position: relative;
+   } 
+    .image1{
+        display: flex;
+        justify-content:end ;
+        height: 100px;
+        width: 100px;
+        position:absulute;
+    }
+    .raj{
+        width:700px;
+        border-radius:20px;
+    }
+     .vvr{
+        width:700px;
+        border-radius:20px;
+     }
+     .adhi{
+        border-radius: 20px;
+        width:700px;
+     }
+     .venky{
+        border-radius:20px;
+     }
+     .anna{
+        justify-content:center;
+        align-items:center;
+        display:flex;
+     }
+     .amma{
+        justify-content:center;
+        align-items:center;
+        display:flex;
+        margin-right:40%;
+
+     }
+     .mom{
+        justify-content:center;
+        align-items:center;
+        display:flex;
+     }
+     .vas{
+        justify-content:center;
+        align-items:center;
+        display:flex;
+     }
+     .dad{
+        justify-content:center;
+        align-items:center;
+        display:flex; 
+     }
+     .kas{
+        justify-content:center;
+        align-items:center;
+        display:flex; 
+     }
+     .paddu{
+        justify-content:center;
+        align-items:center;
+        display:flex;
+     }
+     .akki{
+     justify-content:center;
+     align-items:center;
+     display:flex;
+  }
+   .mama{
+      justify-content:space-between;
+      align-items:center;
+      display:flex;
+   }
+   .ammma{
+      justify-content:center;
+      align-items:center;
+      display:flex;
+   }
+   .an{
+      width: 300px;
+      margin-left: 25%;
+   }
+  
+   .card{
+      background-color: greenyellow;
+   }
+   .card1{
+      background-color: pink;
+   }
+    textarea{
+      width:500px;
+    }

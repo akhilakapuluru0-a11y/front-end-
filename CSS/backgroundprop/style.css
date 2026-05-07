@@ -1,0 +1,40 @@
+body{
+   margin: 0px;
+   background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6FrcWSBegQRd2e-9AYHch9YOSRyJVecJ1tvf8oMklBnyHrktfcEdeNZQ&s");
+    background-repeat:no repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+header{
+    width:80%;
+    margin:auto;
+    display:flex;
+    align-items: center;
+    color: white;
+    padding: 15px 40px;
+    justify-content: space-between;
+}
+
+section{
+    width:80px;
+    margin:60px;
+}
+
+
+
+nav>a{
+    color:white;
+    margin-left: 15px;
+
+}
+
+.hero{
+    height:300px;
+    width:75%;
+    background-image:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvXgFH5Uj2ikFCM5CneAtFCJ4KlsuIFrTbDbgxoF9rj1hEWDFfM7qxsqs&s");
+    background-repeat: no-repeat;
+    background-size:cover;
+    justify-content: center;
+    align-items: center;
+    display:flex;
+}

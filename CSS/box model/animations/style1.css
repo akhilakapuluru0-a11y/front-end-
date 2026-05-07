@@ -1,0 +1,17 @@
+.heart{
+   
+color:red;
+font-size:30px;
+}
+.heart{
+
+    animation:fadeIn 2s infinite forwards;
+}
+@keyframes fadeIn{
+    from{
+        transform: scale(1);
+    }
+to{
+    transform: scale(1.5);
+}
+}

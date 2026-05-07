@@ -1,0 +1,18 @@
+.box_1{
+    background-color:purple;
+    color:white;
+    padding:1rem;
+}
+.box_2{
+    background-color:gold;
+    color:black;
+    padding:1 rem;
+}
+@media screen and (min-width:780px){
+    .container{
+        display:flex;
+    }
+    .box_1{
+        background-color:blue;
+    }
+}

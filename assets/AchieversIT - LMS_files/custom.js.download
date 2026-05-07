@@ -1,0 +1,725 @@
+$(document).ready(()=>{
+  /*menu */
+  // $(".mob-menu span").click(function(){
+  //   $(".main-menu").slideToggle();
+  //  });
+
+  //QUIZ RELATED VARIABLE
+  var allQIds = "";
+  var answeredQIds = "";
+  var currentQuizId = "";
+  //QUIZ RELATED VARIABLE ends here
+
+	$("#signin_form").submit(function(e){
+		e.preventDefault();
+		var formData = $(this).serialize();
+		$.ajax({
+			type: "POST",
+			url: bUrl+"signinAction",
+			data: formData,
+			success: function(html){
+				console.log(html);
+				if(html=='true')
+				{
+				$.jGrowl("Loading File Please Wait......", { sticky: true });
+				$.jGrowl("Welcome to AchieversIT Learning Management System", { header: 'Access Granted' });
+				var delay = 1000;
+					setTimeout(function(){ window.location = 'dasboard_teacher.php'  }, delay);  
+				}else if (html == 'true_student'){
+					$.jGrowl("Welcome to AchieversIT Learning Management System", { header: 'Access Granted' });
+					var delay = 1000;
+					setTimeout(function(){ window.location = bUrl+'student-dashboard'  }, delay);  
+				}else
+				{
+				$.jGrowl("Please Check your username and Password", { header: 'Login Failed' });
+				}
+			}
+		});
+		return false;
+	});
+
+
+
+	
+	/*calling functions*/
+	menuActiveTogglers();
+	//stickySideBar();
+
+  $(".viewI2Pcomments").click(function(){
+    let id = this.id;
+
+    let data = $("#comments_"+id).text();
+    // alert(data);
+    $("#title").html("Comments");
+    $("#description").html(data);
+    $("#i2pExampleModal").modal("show");
+  });
+
+  $(".viewP2Pcomments").click(function(){
+    let id = this.id;
+    let data = $("#comments_"+id).text();
+    // alert(data);
+    $("#title").html("Comments");
+    $("#description").html(data);
+    $("#p2pExampleModal").modal("show");
+  });
+
+  $(".viewWEcomments").click(function(){
+    let id = this.id;
+    let data = $("#comments_"+id).text();
+    // alert(data);
+    $("#title").html("Comments");
+    $("#file_path").html(" &nbsp; ");
+    $("#description").html(data);
+    $("#weExampleModal").modal("show");
+  });
+
+
+
+	//VIEW ASSIGNMENT 
+     $(".viewAssignment").on("click", function(){
+        var assignmentId = $(this).data('id');
+        $.ajax({
+			type: "POST",
+			url: bUrl+"getAssignmentDetails",
+			data: {"id":assignmentId},
+			success: function(html){
+				let resp = JSON.parse(html);
+				if(resp.status == 'success')
+				{
+					$("#title").html(resp.title);
+					$("#description").html(resp.description);
+					$("#start_date").html(resp.start_date);
+					$("#end_date").html(resp.end_date);
+					$("#assigned_by").html(resp.assigned_by);
+					$("#created_on").html(resp.created_on);
+					if(resp.file_path.length > 0)
+					{
+						let anc = "<a href='"+resp.file_path+"' target='_blank'>Assignment Document</a>";
+						$("#file_path").html(anc);	
+					} else {
+					    $("#file_path").html("");	
+					}
+					
+					$("#viewAssingmentModal").modal("show");
+				}
+			}
+		});
+		return false;
+     });
+     //VIEW ASSIGNMENT ENDS HERE
+
+     //VIEW I2P
+     $(".viewI2P").on("click", function(){
+        var i2pId = $(this).data('id');
+        $.ajax({
+          type: "POST",
+          url: bUrl+"getI2Pdetails",
+          data: {"id":i2pId},
+          success: function(html){
+            let resp = JSON.parse(html);
+            if(resp.status == 'success')
+            {
+              $("#title").html(resp.title);
+              $("#description").html(resp.description);
+              if(resp.fileData.length > 0)
+              {
+                let anc = "<a href='"+resp.fileData+"' target='_blank'>Document</a>";
+                $("#file_path").html(anc);  
+              }
+              $("#i2pExampleModal").modal("show");
+            }
+          }
+        });
+        return false;
+     });
+     //VIEW I2P Ends hree
+
+          //VIEW P2P
+     $(".viewP2P").on("click", function(){
+        var p2pId = $(this).data('id');
+        $.ajax({
+          type: "POST",
+          url: bUrl+"getP2Pdetails",
+          data: {"id":p2pId},
+          success: function(html){
+            let resp = JSON.parse(html);
+            if(resp.status == 'success')
+            {
+              $("#title").html(resp.title);
+              $("#description").html(resp.description);
+              if(resp.fileData.length > 0)
+              {
+                let anc = "<a href='"+resp.fileData+"' target='_blank'>Document</a>";
+                $("#file_path").html(anc);  
+              }
+              $("#p2pExampleModal").modal("show");
+            }
+          }
+        });
+        return false;
+     });
+     //VIEW P2P Ends hree
+
+    //VIEW Weekend
+     $(".viewWe").on("click", function(){
+        var weId = $(this).data('id');
+        $.ajax({
+          type: "POST",
+          url: bUrl+"getWedetails",
+          data: {"id":weId},
+          success: function(html){
+            let resp = JSON.parse(html);
+            if(resp.status == 'success')
+            {
+              $("#title").html(resp.title);
+              $("#description").html(resp.description);
+              if(resp.fileData.length > 0)
+              {
+                let anc = "<a href='"+resp.fileData+"' target='_blank'>Document</a>";
+                $("#file_path").html(anc);  
+              }
+              $("#weExampleModal").modal("show");
+            }
+          }
+        });
+        return false;
+     });
+     //VIEW Weekend Ends hree
+
+
+     //submitAssingmentModal
+     $(".submitAssignment").on("click", function(){
+     	var assignmentId = $(this).data('id');
+     	$("#aid").val(assignmentId);
+     	$("#submitAssingmentModal").modal("show");
+     });
+
+      $("#assignment_file").change(function () {
+        var fileExtension = ['doc', 'docx', 'pdf'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only formats are allowed : "+fileExtension.join(', '));
+            $("#assignment_file").val("");
+        }
+	  });
+
+     $("#save_assingment").on("click", function(){
+
+      let fileInfo = $("#assignment_file").val();
+     	let fileName = $("#file_name").val();
+     	let fileDesc = $("#file_desc").val();
+     	let aid = $("#aid").val();
+
+     	let submitFlag = true;
+     	if(fileName.length == 0)
+     	{
+     		submitFlag = false;
+     		alert("File name cannot be empty.");
+     		return false;
+     	} 
+
+     	if(fileInfo.length == 0)
+     	{
+     		submitFlag = false;
+     		alert("Please upload Assignment file");
+     		return false;
+     	}
+
+     	if(submitFlag && aid > 0)
+     	{
+
+        $(this).removeClass("btn-success").addClass("btn-warning");
+        $("#save_assingment").html("Submitting data. Please wait..");
+ 			var file_data = $('#assignment_file').prop('files')[0];
+ 			var form_data = new FormData();                  
+		    form_data.append('aid', aid);
+		    form_data.append('fileName', fileName);
+		    form_data.append('fileDesc', fileDesc);
+		    form_data.append('file', file_data);
+
+     		$.ajax({
+                url: bUrl+"submitStudentAssignment",
+                type:"POST",
+                cache: false,
+		        contentType: false,
+		        processData: false,
+		        data: form_data,
+                success:function()
+                {
+                	$("#submitAssingmentModal").modal('hide');
+                	location.reload();
+                    //calendar.fullCalendar('refetchEvents');
+                    //$.jGrowl("Event added Successfully!", { header: 'Add Event' });
+                }
+            });
+     	}
+     }); // Save Assignment click method ends her
+
+
+     //View project code starts here
+     //VIEW Project 
+     $(".viewProject").on("click", function(){
+        var projectId = $(this).data('id');
+        $.ajax({
+            type: "POST",
+            url: bUrl+"getProjectDetails",
+            data: {"id":projectId},
+            success: function(html){
+                let resp = JSON.parse(html);
+                if(resp.status == 'success')
+                {
+                    $("#title").html(resp.title);
+                    $("#description").html(resp.description);
+                    $("#start_date").html(resp.start_date);
+                    $("#end_date").html(resp.end_date);
+                    $("#assigned_by").html(resp.assigned_by);
+                    $("#created_on").html(resp.created_on);
+                    if(resp.file_path.length > 0)
+                    {
+                        let anc = "<a href='"+resp.file_path+"' target='_blank'>Project Document</a>";
+                        $("#file_path").html(anc);  
+                    }
+                    
+                    $("#viewProjectModal").modal("show");
+                }
+            }
+        });
+        return false;
+     });
+     //VIEW Project ENDS HERE
+     //View project code ends here
+
+    //DELETE MESSAGE STARTS HERE
+     $(".deleteMsg").on("click", function(){
+
+        var confimed = confirm("Are you sure, you want to delete the message?");
+        
+        if(confimed == true)
+        {
+          var msgId = $(this).attr("id");
+          var uid = $("#uid").val();
+          $.ajax({
+            type: "POST",
+            url: bUrl+"deleteUserMsg",
+            data: {"id":msgId, 'uid':uid},
+            success: function(html){
+              let resp = JSON.parse(html);
+              if(resp.status == 'success')
+              {
+                alert("Message deleted successfully");
+                location.reload();
+              } else {
+                alert("Failed to delete the message, please try again.");
+              }
+            }
+          });
+        }
+     }); //DELETE MESSAGE ENDS HERE
+     
+     //SUBMIT STUDENT PROJECT
+     $(".submitProject").on("click", function(){
+        var projectId = $(this).data('id');
+        $("#pid").val(projectId);
+        $("#submitProjectModal").modal("show");
+     });
+
+     $(".takeQuizBtn").on("click", function(){
+        var classQuizId = $(this).data('id');
+        $("#pid").val(classQuizId);
+        $("#takeQuizModal").modal("show");
+     });
+
+     $(".start-quiz").click(function(){
+      let classQuizId = $("#pid").val();
+      //alert(bUrl+"takeQuiz?ref"+classQuizId); 
+        window.location.href  = bUrl+"takeQuiz?ref="+classQuizId;
+     });
+
+      $("#project_file").change(function () {
+        var fileExtension = ['doc', 'docx', 'pdf'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            alert("Only formats are allowed : "+fileExtension.join(', '));
+            $("#project_file").val("");
+        }
+      });
+
+     $("#save_project").on("click", function(){
+        let fileInfo = $("#project_file").val();
+        let fileName = $("#file_name").val();
+        let fileDesc = $("#file_desc").val();
+        let pid = $("#pid").val();
+
+        let submitFlag = true;
+        if(fileName.length == 0)
+        {
+            submitFlag = false;
+            alert("File name cannot be empty.");
+            return false;
+        } 
+
+        if(fileInfo.length == 0)
+        {
+            submitFlag = false;
+            alert("Please upload Project file");
+            return false;
+        }
+
+        if(submitFlag && pid > 0)
+        {
+            var file_data = $('#project_file').prop('files')[0];
+            var form_data = new FormData();                  
+            form_data.append('pid', pid);
+            form_data.append('fileName', fileName);
+            form_data.append('fileDesc', fileDesc);
+            form_data.append('file', file_data);
+
+            $.ajax({
+                url: bUrl+"submitStudentProject",
+                type:"POST",
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                success:function()
+                {
+                    $("#submitProjectModal").modal('hide');
+                    location.reload();
+                    //calendar.fullCalendar('refetchEvents');
+                    //$.jGrowl("Event added Successfully!", { header: 'Add Event' });
+                }
+            });
+        }
+     }); // Save Assignment click method ends her
+     //SUBMIT STUDENT PROJECT ends here
+
+
+     //VIEW QUIZ
+     $(".viewQuiz").on("click", function(){
+        var quizId = $(this).data('id');
+        $.ajax({
+            type: "POST",
+            url: bUrl+"getQuizDetails",
+            data: {"id":quizId},
+            success: function(html){
+                let resp = JSON.parse(html);
+                if(resp.status == 'success')
+                {
+                  let headerLabel = "Quiz : "+resp.title;
+                    $("#quiz_header").html(headerLabel);
+                    $("#title").html(resp.title);
+                    $("#description").html(resp.description);
+                    $("#quiz_duration").html(resp.duration);
+                    $("#start_date").html(resp.start_date);
+                    $("#viewQuizModal").modal("show");
+                }
+            }
+        });
+        return false;
+     });
+     //VIEW QUIZ ends here
+
+     //fullcalendar code start
+     var calendar = $('#calendar').fullCalendar({
+            editable:true,
+            header:{
+                left:'prev,next today',
+                center:'title',
+                right:'month,agendaWeek,agendaDay'
+            },
+            events: bUrl+"fullcalendar/load",
+            selectable:true,
+            selectHelper:true,
+            displayEventTime: false,
+            select:function(start, end, allDay)
+            {
+                var title = prompt("Enter Event Title");
+                if(title)
+                {
+                    var start = $.fullCalendar.formatDate(start, "Y-MM-DD HH:mm:ss");
+                    var end = $.fullCalendar.formatDate(end, "Y-MM-DD HH:mm:ss");
+                    $.ajax({
+                        url: bUrl+"fullcalendar/insert",
+                        type:"POST",
+                        data:{title:title, start:start, end:end},
+                        success:function()
+                        {
+                            calendar.fullCalendar('refetchEvents');
+                            $.jGrowl("Event added Successfully!", { header: 'Add Event' });
+                        }
+                    })
+                }
+            },
+            editable:true,
+            eventResize:function(event)
+            {
+                var start = $.fullCalendar.formatDate(event.start, "Y-MM-DD HH:mm:ss");
+                var end = $.fullCalendar.formatDate(event.end, "Y-MM-DD HH:mm:ss");
+
+                var title = event.title;
+
+                var id = event.id;
+                if(event.editable == 'no')
+                {
+                    $.jGrowl("You don't have access to edit this event", { header: 'Can\'t Edit this Event' });
+                    calendar.fullCalendar('refetchEvents');
+                    return false;
+                }
+                $.ajax({
+                    url:bUrl+"fullcalendar/update",
+                    type:"POST",
+                    data:{title:title, start:start, end:end, id:id},
+                    success:function()
+                    {
+                        calendar.fullCalendar('refetchEvents');
+                        $.jGrowl("Event Updated Successfully!", { header: 'Update Event' });
+                    }
+                })
+            },
+            eventDrop:function(event)
+            {
+                if(event.editable == 'no')
+                {
+                    $.jGrowl("You don't have access to edit this event", { header: 'Can\'t Edit this Event' });
+                    calendar.fullCalendar('refetchEvents');
+                    return false;
+                }
+                var start = $.fullCalendar.formatDate(event.start, "Y-MM-DD HH:mm:ss");
+                //alert(start);
+                var end = $.fullCalendar.formatDate(event.end, "Y-MM-DD HH:mm:ss");
+                //alert(end);
+                var title = event.title;
+                var id = event.id;
+                $.ajax({
+                    url:bUrl+"fullcalendar/update",
+                    type:"POST",
+                    data:{title:title, start:start, end:end, id:id},
+                    success:function()
+                    {
+                        calendar.fullCalendar('refetchEvents');
+                        $.jGrowl("Event Updated Successfully!", { header: 'Update Event' });
+                    }
+                })
+            },
+            eventClick:function(event)
+            {
+                if(event.editable == 'no')
+                {
+                  $.jGrowl("You don't have access to remove this event", { header: 'Can\'t Remove Event' });
+                  calendar.fullCalendar('refetchEvents');
+                  return false;
+                }
+
+                let msg = "Are you sure you want to remove event ': "+event.title+"'?";
+                if(confirm(msg))
+                {
+                    var id = event.id;
+                    $.ajax({
+                        url:bUrl+"fullcalendar/delete",
+                        type:"POST",
+                        data:{id:id},
+                        success:function()
+                        {
+                            calendar.fullCalendar('refetchEvents');
+                            $.jGrowl("Event Removed Successfully!", { header: 'Remove Event' });
+                        }
+                    })
+                }
+            }
+        });
+
+     /*full calendar code ends here*/
+     $(".closeFBmodal").click(function(){
+        $('#viewFeedBackModal').modal('hide');
+     });
+
+
+     // TAKE QUIZ CODE
+     /*
+     var timer = 1;
+      $(".questions-table input").hide();
+      setInterval(function(){
+        var timer = $("#timer").text();
+        $("#timer").load("timer.ajax.php");  
+        if(timer == 0){
+          $(".questions-table input").hide();
+          $("#submit-test").show();
+          $("#msg").text("Time's up!!!\nPlease Submit your Answers");
+        } else {
+          $(".questions-table input").show();
+        }
+      },990);
+
+      $(".questions").each(function(){
+        $(this).hide();
+      });
+      $("#q_1").show();
+
+      var nq = 0;
+      var qn = 0;
+      $(".nextq").click(function(){
+        qn = $(this).attr('qn');
+        nq = parseInt(qn) + 1;
+        $('#q_' + qn ).fadeOut();
+        $('#q_' + nq ).show();   
+      });
+      */
+
+      /*
+      $(".start-quiz").click(function(){
+        
+        let userResp = confirm("Do you wanna start the quiz?");
+        // alert(userResp);
+        if(userResp == true)
+        {
+          $("#user_options").hide();
+          allQIds = getCookie("identifiers");
+          currentQuizId = getCookie("current_qid");
+          allQIds = decodeURIComponent( allQIds.replace(/\+/g, '%20') );
+          $.ajax({
+            type: "POST",
+            url: bUrl+"getQuizQuestions",
+            data: {"identifiers":allQIds, "aqids":answeredQIds, "cqid":currentQuizId},
+            success: function(html){
+                let resp = JSON.parse(html);
+                if(resp.status == 'success')
+                {
+                    $(".quiz_section").html(resp.respHtml);
+                }
+            }
+        });
+
+        // $("#nextBtn").click(function(){
+        //   let formData = document.getElementById("quizForm");
+        //   console.log(formData);
+        // });
+
+
+        } //END OF userResp
+      });
+      */
+     // TAKE QUIZ CODE Ends here
+
+     let totalTime = $("#time").html();
+     if(totalTime !== undefined)
+     {
+        var countDownTarget = new Date().getTime() + totalTime * 60 * 1000;
+       showClock(countDownTarget);
+
+        // Update the count down every 1 second
+        var x = setInterval(function() {
+            showClock(countDownTarget);
+            if (countDownTarget - new Date().getTime() < 0) {
+                clearInterval(x);
+            }
+        }, 1000);
+     }
+       
+
+
+}); // END OF DOCUMENT.GETREADY()
+
+function menuActiveTogglers(){
+	/* active menu class */
+	// Get the current URL
+        var currentUrl = window.location.href;
+
+        // Iterate through each menu item
+        $('#student-side-menu a').each(function() {
+            var menuUrl = $(this).attr('href');
+            // Check if the current menu item's URL matches the current URL
+            if (currentUrl.indexOf(menuUrl) !== -1) {
+                $(this).addClass('active'); // Add the "active" class
+            }
+        });
+}
+
+function captureQuizResp()
+{
+  const form = document.getElementById('quizForm');
+  console.log(form);
+}
+
+function getFBdata(subJectId, tc_id=0)
+{
+  
+  if(subJectId > 0)
+  {
+      var id = event.id;
+      $(".noData").html("");
+      $.ajax({
+          url:bUrl+"getFBdetails",
+          type:"POST",
+          data:{subjectid:subJectId, tid:tc_id},
+          success: function(html){
+                let resp = JSON.parse(html);
+                $('#viewFeedBackModal').modal('show');
+                //console.log(resp);
+                if(resp.dataAvailable)
+                {
+                    let details = resp.data;
+                    $("#pni").html(details.tpi);
+                    $("#tppoa").html(details.tpir);
+
+                    $("#tccne").html(details.tcce);
+                    $("#tccner").html(details.tccer);
+
+                    $("#wacep").html(details.wae);
+                    $("#wacepr").html(details.waer);
+
+                    $("#wpt").html(details.wpt);
+                    $("#wppoa").html(details.wptr);
+                } else {
+                  $(".noData").html("Failed to pull Feedback details.");
+                }
+          }
+      })
+  }
+}
+
+function showClock(target) {
+    const distance = target - new Date().getTime();
+    const mins = distance < 0 ? 0: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = distance < 0 ? 0: Math.floor((distance % (1000 * 60)) / 1000);        
+
+    // Output the results
+    document.getElementById("minutes").innerHTML = mins;
+    document.getElementById("seconds").innerHTML = secs;
+}
+
+function getCookie(cname) {
+  let name = cname + "=";
+  let ca = document.cookie.split(';');
+  for(let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) == ' ') {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) == 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
+}
+/*stickySideBar*/
+// function stickySideBar(){
+// 	var sidePanel = $("#side-panel");
+//     var stickyOffset = sidePanel.offset().top;
+//     var footerOffset = $("footer").offset().top;
+//     var sidePanelHeight = sidePanel.outerHeight();
+
+//     $(window).scroll(function() {
+//         var scrollPosition = window.pageYOffset;
+//         var distanceFromBottom = footerOffset - (scrollPosition + sidePanelHeight);
+
+//         if (scrollPosition > stickyOffset && distanceFromBottom > 0) {
+//             sidePanel.addClass("sticky");
+//         } else {
+//             sidePanel.removeClass("sticky");
+//         }
+//    });
+// }
+
+function redirectUser(path)
+{
+  window.location = path;
+}

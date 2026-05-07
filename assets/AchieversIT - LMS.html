@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)https://lms.achieversit.com/my-assignments -->
+<html lang="en" data-bs-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>AchieversIT - LMS</title>
+
+	<!-- Meta Tags -->
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="author" content="Webestica.com">
+	<meta name="description" content="AchieversIT- LMS, Education and Course Theme">
+	<!--<base href="https://lms.achieversit.com/">--><base href=".">
+	<!-- Dark mode -->
+	<script>
+		const storedTheme = localStorage.getItem('theme')
+ 
+		const getPreferredTheme = () => {
+			if (storedTheme) {
+				return storedTheme
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'light'
+		}
+
+		const setTheme = function (theme) {
+			if (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+				document.documentElement.setAttribute('data-bs-theme', 'dark')
+			} else {
+				document.documentElement.setAttribute('data-bs-theme', theme)
+			}
+		}
+
+		setTheme(getPreferredTheme())
+
+		window.addEventListener('DOMContentLoaded', () => {
+		    var el = document.querySelector('.theme-icon-active');
+			if(el != 'undefined' && el != null) {
+				const showActiveTheme = theme => {
+				const activeThemeIcon = document.querySelector('.theme-icon-active use')
+				const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`)
+				const svgOfActiveBtn = btnToActive.querySelector('.mode-switch use').getAttribute('href')
+
+				document.querySelectorAll('[data-bs-theme-value]').forEach(element => {
+					element.classList.remove('active')
+				})
+
+				btnToActive.classList.add('active')
+				activeThemeIcon.setAttribute('href', svgOfActiveBtn)
+			}
+
+			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+				if (storedTheme !== 'light' || storedTheme !== 'dark') {
+					setTheme(getPreferredTheme())
+				}
+			})
+
+			showActiveTheme(getPreferredTheme())
+
+			document.querySelectorAll('[data-bs-theme-value]')
+				.forEach(toggle => {
+					toggle.addEventListener('click', () => {
+						const theme = toggle.getAttribute('data-bs-theme-value')
+						localStorage.setItem('theme', theme)
+						setTheme(theme)
+						showActiveTheme(theme)
+					})
+				})
+
+			}
+		})
+		
+	</script>
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="https://lms.achieversit.com/assets/images/favicon.ico">
+
+	<!-- Google Font -->
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+	<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap"> -->
+	<link href="./AchieversIT - LMS_files/css2" rel="stylesheet">
+
+	<!-- Plugins CSS -->
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/all.min.css">
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/bootstrap-icons.css">
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/tiny-slider.css">
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/glightbox.css">
+
+	<!-- Theme CSS -->
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/style.css">
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/custom.css">
+	<!-- jgrowl css  -->
+	<link rel="stylesheet" type="text/css" href="./AchieversIT - LMS_files/jquery.jgrowl.css">
+	<!-- fullcalendar -->
+	<link rel="stylesheet" href="./AchieversIT - LMS_files/fullcalendar.css">
+
+</head>
+
+<body class="" style="">
+<header>
+    <div class="header-container">
+        <input type="checkbox" name="check" id="check">
+        <div class="logo-container">
+            <img class="light-mode-item navbar-brand-item" style="display: none;" src="./AchieversIT - LMS_files/logo-b.png" alt="logo">
+            <img class="dark-mode-item navbar-brand-item" style="display: block !important;" src="./AchieversIT - LMS_files/logo.png" alt="logo">
+        </div>
+
+        <div class="nav-btn">
+            <div class="nav-links">
+                <ul>
+                    <li class="nav-link" style="--i: .6s">
+                        <a href="https://lms.achieversit.com/#">Home</a>
+                    </li>
+                    <li class="nav-link" style="--i: .85s">
+                        <a href="https://lms.achieversit.com/#" onclick="return false;">Courses<i class="fas fa-caret-down"></i></a>
+                        <div class="dropdown">
+                            <ul>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Front end courses <i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/angular-course" target="_blank">Angular</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/react-js-course" target="_blank">ReactJS</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/web-development-course" target="_blank">Web Development</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/ui-ux-design-course" target="_blank">UX/UX Design</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Full Stack Courses <i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/java-full-stack-developer-course" target="_blank">Java Full Stack</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/python-full-stack-developer-course" target="_blank">Python Full Stack</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/mern-stack-course" target="_blank">MERN Stack</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/full-stack-developer-course" target="_blank">Full Stack</a>
+                                            </li>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/mean-stack-course" target="_blank">MEAN Stack</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Cloud Computing<i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/aws-devops-certification" target="_blank">AWS DevOps</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Data Science<i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/best-data-science-course" target="_blank">Data Scienece</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Artificial Intelligence<i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/artificial-intelligence-course" target="_blank">Artificial Intelligence</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Digital Marketing<i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/digital-marketing-course" target="_blank">Digitla Marketing</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Microsoft Training<i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/power-bi-course" target="_blank">PowerBI</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="dropdown-link">
+                                    <a href="https://lms.achieversit.com/#" onclick="return false;">Software Testing<i class="fas fa-caret-down"></i></a>
+                                    <div class="dropdown second">
+                                        <ul>
+                                            <li class="dropdown-link">
+                                                <a href="https://www.achieversit.com/software-testing-course" target="_blank">Software Testing</a>
+                                            </li>
+                                            <div class="arrow"></div>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <div class="arrow"></div>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-link" style="--i: 1.35s">
+                        <a href="https://www.achieversit.com/placement-page.html" target="_blank">Placements</a>
+                    </li>
+                    <li class="nav-link" style="--i: 1.35s">
+                        <a href="https://www.achieversit.com/internship" target="_blank">Internships</a>
+                    </li>
+                    <li class="nav-link" style="--i: 1.35s">
+                        <a href="https://www.achieversit.com/reviews.html" target="_blank">Reviews</a>
+                    </li>
+                    <li class="nav-link" style="--i: 1.35s">
+                        <a href="https://www.achieversit.com/blogs" target="_blank">Blog</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="hamburger-menu-container">
+            <div class="hamburger-menu">
+                <div></div>
+            </div>
+        </div>
+    </div>
+</header><main><style type="text/css">
+   .notification_viewall
+   {
+      /*float: right;*/
+      /*margin: auto;*/
+      color: red;
+   }
+
+   .list-inline-item a:hover
+   {
+      background-color: #1d3b53 !important;  
+   }
+
+   .notif_list {
+      list-style-type: none;
+   }
+   .notif_list li {
+      margin-bottom: 5px;
+      padding:5px;
+      border-bottom:1px solid;
+   }
+
+</style>
+<section>
+   <!-- <div class="container-fluid px-0">
+      <div class="card bg-blue h-100px h-md-200px rounded-0" style="background:url(assets/images/pattern/04.png) no-repeat center center; background-size:cover;">
+      </div>
+   </div> -->
+   <div class="container-fluid mt-n4">
+      <div class="row">
+         <div class="col-12">
+            <div class="card bg-blue card-body pb-0 px-0 mt-2 mt-sm-0 h-100px h-md-200px rounded-0" style="background:url(assets/images/pattern/04.png) no-repeat center center; background-size:cover;">
+               <div class="row d-sm-flex justify-sm-content-between mt-2 mt-md-0 p-5">
+                  <!-- Avatar -->
+                  <div class="col-auto">
+                     <div class="avatar avatar-xxl position-relative mt-n3">
+                        <img class="avatar-img rounded-circle border border-white border-3 shadow" src="./AchieversIT - LMS_files/NO-IMAGE-AVAILABLE.jpg" alt="">
+                        <span class="badge text-bg-success rounded-pill position-absolute top-50 start-100 translate-middle mt-4 mt-md-5 ms-n3 px-md-3">Pro</span>
+                     </div>
+                  </div>
+                  <!-- Profile info -->
+                  <div class="col d-sm-flex justify-content-between align-items-center">
+                     <div>
+                        <h1 class="my-1 fs-4"><span class="text-danger text-capitalize">Akhila</span><span class="text-white text-capitalize"> Kapuluru </span></h1>
+                        <ul class="list-inline mb-0">
+                           <li class="list-inline-item me-3 mb-1 mb-sm-0">
+                              <span class="h6 text-danger">250</span>
+                              <span class="text-white fw-light">points</span>
+                           </li>
+                           <li class="list-inline-item me-3 mb-1 mb-sm-0">
+                              <span class="h6 text-danger">
+                                 2                              </span>
+                              <span class="text-white fw-light">
+                                                                     <a class="text-white noti_link" href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#myModal">
+                                       <i class="bi bi-bell-fill"></i>
+                                    </a>   
+                                                                  
+                              </span>
+                           </li>
+
+                           <!-- <li class="list-inline-item me-3 mb-1 mb-sm-0">
+                              <span class="h6 text-danger">7</span>
+                              <span class="text-white fw-light">Completed courses</span>
+                           </li>
+                           <li class="list-inline-item me-3 mb-1 mb-sm-0">
+                              <span class="h6 text-danger">52</span>
+                              <span class="text-white fw-light">Completed lessons</span>
+                           </li> -->
+                        </ul>
+                     </div>
+                     <!-- Button -->
+                     <div class="mt-2 mt-sm-0">
+                        <a href="https://lms.achieversit.com/student-dashboard" class="btn btn-outline-primary mb-0 text-white">View my courses</a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <!-- Advanced filter responsive toggler START -->
+            <!-- Divider -->
+            <hr class="d-xl-none">
+            <div class="col-12 col-xl-3 d-flex justify-content-between align-items-center">
+               <a class="h6 mb-0 fw-bold d-xl-none" href="https://lms.achieversit.com/#">Menu</a>
+               <button class="btn btn-primary d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
+               <i class="fas fa-sliders-h"></i>
+               </button>
+            </div>
+            <!-- Advanced filter responsive toggler END -->
+         </div>
+      </div>
+   </div>
+</section>
+<!-- =======================
+   Page Banner END -->
+<!-- =======================
+   Page content START -->
+<section class="pt-0">
+   <div class="container-fluid">
+      <div class="row">
+         <!-- Left sidebar START -->
+         <div class="col-xl-3">
+            <!-- Responsive offcanvas body START -->
+            <div class="offcanvas-xl offcanvas-end" tabindex="-1" id="offcanvasSidebar">
+               <!-- Offcanvas header -->
+               <div class="offcanvas-header bg-light">
+                  <h5 class="offcanvas-title" id="offcanvasNavbarLabel">My profile</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasSidebar" aria-label="Close"></button>
+               </div>
+               <!-- Offcanvas body -->
+               <div class="offcanvas-body p-3 p-xl-0" id="side-panel">
+   <div class="bg-dark border rounded-3 p-3 w-100">
+      <!-- Dashboard menu -->
+      <div class="list-group list-group-dark list-group-borderless collapse-list" id="student-side-menu">
+         <a class="list-group-item" href="https://lms.achieversit.com/student-dashboard"><i class="bi bi-ui-checks-grid fa-fw me-2"></i>Dashboard</a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/my-classmates"><i class="bi bi-people-fill fa-fw me-2"></i>My Classmates</a>
+
+         
+
+         <a class="list-group-item" href="https://lms.achieversit.com/notice_board"><i class="bi bi-pencil-square fa-fw me-2"></i>Notice Board </a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/announcements"><i class="bi bi-megaphone-fill fa-fw me-2"></i>Class Announcements</a>
+         
+         <a class="list-group-item" href="https://lms.achieversit.com/my-progress"><i class="bi bi-hourglass-split fa-fw me-2"></i>My Progress</a>
+         
+         <a class="list-group-item active" href="https://lms.achieversit.com/my-assignments"><i class="bi bi-pencil-square fa-fw me-2"></i>My Assignments</a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/my-projects"><i class="bi bi-person-workspace fa-fw me-2"></i>My Projects</a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/mock-interviews"><i class="bi bi-person-badge fa-fw me-2"></i>Mock Interviews</a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/quiz"><i class="bi bi-question-diamond fa-fw me-2"></i>Quiz</a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/my-interview-program-progress"><i class="bi bi-hourglass-split fa-fw me-2"></i> I2P </a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/my-placement-program-progress"><i class="bi bi-hourglass-split fa-fw me-2"></i> P2P </a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/weekend_activities"><i class="bi bi-hourglass-split fa-fw me-2"></i> Weekend Activities </a>
+
+         <!-- <a class="list-group-item" href="https://lms.achieversit.com/subscription"><i class="bi bi-stack fa-fw me-2"></i>Subject Overview</a> -->
+
+         <a class="list-group-item" href="https://lms.achieversit.com/material"><i class="bi bi-cloud-download-fill fa-fw me-2"></i>Downloadable Materials</a>
+
+         
+
+
+
+         <a class="list-group-item" href="https://lms.achieversit.com/class-calendar"><i class="bi bi-calendar3 fa-fw me-2"></i>Class Calendar</a>
+
+
+
+        <!--  <a class="list-group-item" href="https://lms.achieversit.com/subscription"><i class="bi bi-card-checklist fa-fw me-2"></i>My Subscriptions</a>
+         <a class="list-group-item" href="https://lms.achieversit.com/student-course-list"><i class="bi bi-basket fa-fw me-2"></i>My Courses</a>
+         <a class="list-group-item" href="https://lms.achieversit.com/course-resume"><i class="far fa-fw fa-file-alt me-2"></i>Course Resume</a> -->
+
+         
+         
+         <a class="list-group-item" href="https://lms.achieversit.com/payment-info"><i class="bi bi-credit-card-2-front fa-fw me-2"></i>Payment Info</a>
+         
+         <!-- <a class="list-group-item" href="https://lms.achieversit.com/bookmark"><i class="bi bi-cart-check fa-fw me-2"></i>Wishlist</a>-->
+         
+         <a class="list-group-item" href="https://lms.achieversit.com/student-edit-profile"><i class="bi bi-pencil-square fa-fw me-2"></i>Edit Profile</a>
+         
+          <!-- <a class="list-group-item" href="https://lms.achieversit.com/student-setting"><i class="bi bi-gear fa-fw me-2"></i>Settings</a> 
+         <a class="list-group-item" href="https://lms.achieversit.com/student-help"><i class="bi bi-gear fa-fw me-2"></i>Help</a> -->
+         
+         <a class="list-group-item" href="https://lms.achieversit.com/chat-messages"><i class="bi bi-chat-square fa-fw me-2"></i>My Communication(s) </a>
+
+         <a class="list-group-item" href="https://lms.achieversit.com/resume-builder"><i class="bi bi-person-workspace fa-fw me-2"></i>Resume Builder </a>
+
+         <!-- <a class="list-group-item" href="https://lms.achieversit.com/student-delete-account"><i class="bi bi-trash fa-fw me-2"></i>Delete Profile</a>  -->
+
+         
+         <a class="list-group-item text-danger bg-danger-soft-hover" href="https://lms.achieversit.com/logout"><i class="fas fa-sign-out-alt fa-fw me-2"></i>Sign Out</a>
+         <!-- Collapse menu -->
+        <!--  <a class="list-group-item" data-bs-toggle="collapse" href="#collapseauthentication" role="button" aria-expanded="false" aria-controls="collapseauthentication">
+         <i class="bi bi-lock fa-fw me-2"></i>Dropdown level
+         </a> -->
+         <!-- Submenu -->
+        <!--  <ul class="nav collapse flex-column" id="collapseauthentication" data-bs-parent="#navbar-sidebar">
+            <li class="nav-item"> <a class="nav-link" href="#">Dropdown item</a></li>
+            <li class="nav-item"> <a class="nav-link" href="#">Dropdown item</a></li>
+         </ul> -->
+      </div>
+   </div>
+</div>            </div>
+            <!-- Responsive offcanvas body END -->
+         </div>
+         <!-- Left sidebar END -->
+
+<!-- The Modal -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Notifications</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+         <small class="text-danger mb-1">Showing data from last 30 days.</small>
+
+        <div class="accordion" id="accordionExample">               <div class="accordion-item">
+                   <h2 class="accordion-header" id="headingi2p">
+                     <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsei2p" aria-expanded="1" aria-controls="collapsei2p">
+                       <span class="float-start">Interview Preparation Program (I2P) - (1)</span>
+                       <span class="float-end">
+                        <a href="javascript:void(0)" class="notification_viewall ms-4" onclick="redirectUser(&#39;my-interview-program-progress&#39;)">View all</a>   
+                       </span>
+                       
+                     </button>
+                   </h2>
+                   <div id="collapsei2p" class="accordion-collapse collapse show" aria-labelledby="headingi2p" data-bs-parent="#accordionExample">
+                     <div class="accordion-body ps-0">
+                        <ul class="ps-4 notif_list">
+                        <li><i class="bi bi-megaphone-fill fa-fw me-2"></i>Presentation</li>                     </ul>
+                        <!-- <code>.accordion-body</code>, though the transition does limit overflow. -->
+                     </div>
+                   </div>
+               </div>
+
+                              <div class="accordion-item">
+                   <h2 class="accordion-header" id="headingwep">
+                     <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsewep" aria-expanded="1" aria-controls="collapsewep">
+                       <span class="float-start">Weekend Program - (1)</span>
+                       <span class="float-end">
+                        <a href="javascript:void(0)" class="notification_viewall ms-4" onclick="redirectUser(&#39;weekend_activities&#39;)">View all</a>   
+                       </span>
+                       
+                     </button>
+                   </h2>
+                   <div id="collapsewep" class="accordion-collapse collapse show" aria-labelledby="headingwep" data-bs-parent="#accordionExample">
+                     <div class="accordion-body ps-0">
+                        <ul class="ps-4 notif_list">
+                        <li><i class="bi bi-megaphone-fill fa-fw me-2"></i>mock test</li>                     </ul>
+                        <!-- <code>.accordion-body</code>, though the transition does limit overflow. -->
+                     </div>
+                   </div>
+               </div>
+
+               </div>      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div><style type="text/css">
+   
+   #viewAssingmentModal label {
+      color:blue;
+      font-weight: bold;
+      text-decoration: underline;
+   }
+
+   #text-danger {
+    color:red;
+    font-size:12px;
+   }
+
+</style>
+      <!-- Main content START -->
+         <div class="col-xl-9">
+            <div class="card bg-transparent border rounded-3">
+               <!-- Card header START -->
+               <div class="card-header bg-transparent border-bottom">
+                  <h3 class="mb-0">My Assignments List</h3>
+               </div>
+               <!-- Card header END -->
+               <!-- Card body START -->
+               <div class="card-body">
+                  <!-- Search and select START -->
+                  <div class="row g-3 align-items-center justify-content-between mb-4 d-none">
+                     <!-- Content -->
+                     <div class="col-md-8">
+                        <form class="rounded position-relative">
+                           <input class="form-control pe-5 bg-transparent" type="search" placeholder="Search" aria-label="Search">
+                           <button class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset" type="submit">
+                           <i class="fas fa-search fs-6 "></i>
+                           </button>
+                        </form>
+                     </div>
+                     <!-- Select option -->
+                     <div class="col-md-3">
+                        <!-- Short by filter -->
+                        <form class="d-none">
+                           <select class="form-select js-choice border-0 z-index-9 bg-transparent" aria-label=".form-select-sm">
+                              <option value="">Sort by</option>
+                              <option>Free</option>
+                              <option>Newest</option>
+                              <option>Most popular</option>
+                              <option>Most Viewed</option>
+                           </select>
+                        </form>
+                     </div>
+                  </div>
+                  <!-- Search and select END -->
+                  <!-- Course list table START -->
+                  <div class="table-responsive border-0">
+                     <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+                        <!-- Table head -->
+                        <thead>
+                           <tr>
+                              <th scope="col" class="border-0 rounded-start">Assignment Title</th>
+                              <th scope="col" class="border-0">Uploaded Date</th>
+                              <th scope="col" class="border-0">Grade / Score</th>
+                              <th scope="col" class="border-0">Feedback</th>
+                              <th scope="col" class="border-0 rounded-end">Action</th>
+                           </tr>
+                        </thead>
+                        <!-- Table body START -->
+                        <tbody>
+                                                      <tr class="alert alert-info">
+                              <td colspan="5">Assignment(s) Under the Class : Achievers(AIT_M_UIR_13/04/2026)</td>
+                           </tr>
+                                                         <!-- Table item -->
+                              <tr>
+                                 <!-- Table data -->
+                                 <td>
+                                    <div class="d-flex align-items-center">
+                                       <div class="mb-0 ms-2">
+                                          <!-- Title -->
+                                          <h6 class="table-responsive-title"><a href="javascript:void()">
+                                             Mock test                                          </a></h6>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <!-- Table data -->
+                                 <td>2026-05-04</td>
+                                 <!-- Table data -->
+                                 <td> - </td>
+                                 <td></td>
+                                 <td style="width:250px;">
+
+                                    
+                                    <button class="btn btn-success submitAssignment" data-id="1612">Submit</button>
+                                                                        <button class="btn  btn-danger viewAssignment" data-id="1612">View</button>
+                                 </td>
+                                 <!-- Table data -->
+                              </tr>
+                                                         <!-- Table item -->
+                              <tr>
+                                 <!-- Table data -->
+                                 <td>
+                                    <div class="d-flex align-items-center">
+                                       <div class="mb-0 ms-2">
+                                          <!-- Title -->
+                                          <h6 class="table-responsive-title"><a href="javascript:void()">
+                                             Flex_Task                                          </a></h6>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <!-- Table data -->
+                                 <td>2026-04-29</td>
+                                 <!-- Table data -->
+                                 <td> - </td>
+                                 <td></td>
+                                 <td style="width:250px;">
+
+                                    
+                                    <button class="btn btn-success submitAssignment" data-id="1602">Submit</button>
+                                                                        <button class="btn  btn-danger viewAssignment" data-id="1602">View</button>
+                                 </td>
+                                 <!-- Table data -->
+                              </tr>
+                                                         <!-- Table item -->
+                              <tr>
+                                 <!-- Table data -->
+                                 <td>
+                                    <div class="d-flex align-items-center">
+                                       <div class="mb-0 ms-2">
+                                          <!-- Title -->
+                                          <h6 class="table-responsive-title"><a href="javascript:void()">
+                                             Box Model                                          </a></h6>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <!-- Table data -->
+                                 <td>2026-04-23</td>
+                                 <!-- Table data -->
+                                 <td> - </td>
+                                 <td></td>
+                                 <td style="width:250px;">
+
+                                    
+                                    <button class="btn btn-success submitAssignment" data-id="1593">Submit</button>
+                                                                        <button class="btn  btn-danger viewAssignment" data-id="1593">View</button>
+                                 </td>
+                                 <!-- Table data -->
+                              </tr>
+                                                         <!-- Table item -->
+                              <tr>
+                                 <!-- Table data -->
+                                 <td>
+                                    <div class="d-flex align-items-center">
+                                       <div class="mb-0 ms-2">
+                                          <!-- Title -->
+                                          <h6 class="table-responsive-title"><a href="javascript:void()">
+                                             Form Task                                          </a></h6>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <!-- Table data -->
+                                 <td>2026-04-16</td>
+                                 <!-- Table data -->
+                                 <td> - </td>
+                                 <td></td>
+                                 <td style="width:250px;">
+
+                                    
+                                    <button class="btn btn-success submitAssignment" data-id="1569">Submit</button>
+                                                                        <button class="btn  btn-danger viewAssignment" data-id="1569">View</button>
+                                 </td>
+                                 <!-- Table data -->
+                              </tr>
+                                                         <!-- Table item -->
+                              <tr>
+                                 <!-- Table data -->
+                                 <td>
+                                    <div class="d-flex align-items-center">
+                                       <div class="mb-0 ms-2">
+                                          <!-- Title -->
+                                          <h6 class="table-responsive-title"><a href="javascript:void()">
+                                             Table Tasks                                          </a></h6>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <!-- Table data -->
+                                 <td>2026-04-15</td>
+                                 <!-- Table data -->
+                                 <td> - </td>
+                                 <td></td>
+                                 <td style="width:250px;">
+
+                                    
+                                    <button class="btn btn-success submitAssignment" data-id="1566">Submit</button>
+                                                                        <button class="btn  btn-danger viewAssignment" data-id="1566">View</button>
+                                 </td>
+                                 <!-- Table data -->
+                              </tr>
+                                                   </tbody>
+                        <!-- Table body END -->
+                     </table>
+                  </div>
+                  <!-- Course list table END -->
+                  <!-- Pagination START -->
+                  <!--div class="d-sm-flex justify-content-sm-between align-items-sm-center mt-4 mt-sm-3">
+                     <p class="mb-0 text-center text-sm-start">Showing 1 to 8 of 20 entries</p>
+                     <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
+                        <ul class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0">
+                           <li class="page-item mb-0"><a class="page-link" href="javascript:void()" tabindex="-1"><i class="fas fa-angle-left"></i></a></li>
+                           <li class="page-item mb-0"><a class="page-link" href="javascript:void()">1</a></li>
+                           <li class="page-item mb-0 active"><a class="page-link" href="javascript:void()">2</a></li>
+                           <li class="page-item mb-0"><a class="page-link" href="javascript:void()">3</a></li>
+                           <li class="page-item mb-0"><a class="page-link" href="javascript:void()"><i class="fas fa-angle-right"></i></a></li>
+                        </ul>
+                     </nav>
+                  </div -->
+                  <!-- Pagination END -->
+               </div>
+               <!-- Card body START -->
+            </div>
+         </div>
+         <!-- Main content END -->
+      </div>
+      <!-- Row END -->
+   </div>
+</section>
+<!-- =======================
+   Page content END -->
+
+<!-- The Modal -->
+<div class="modal" id="viewAssingmentModal" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">View Assignment</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <div>
+           <label>Assignment Title :</label>
+           <span id="title">Mock test</span>
+           <br>
+           <span id="file_path"><a href="https://lms.achieversit.com/lms-core/files/assignments/1765_assignment_HTML%20&amp;%20CSS%20Mock%20test.pdf" target="_blank">Assignment Document</a></span>
+        </div>
+         <div>
+            <label>Description : </label>   
+            <div id="description"><p>mock test</p></div>
+         </div>
+         <div>
+            <label>Assignment Timeline : </label>
+            <span id="start_date">04-May-2026</span> to <span id="end_date">05-May-2026</span>
+         </div> 
+        
+        <div>
+           <label>Assigned By : </label>
+           <span id="assigned_by">Raghavendra B</span>
+        </div>
+        
+        <div>
+           <label>Created On : </label>
+           <span id="created_on">04-May-2026</span>
+        </div>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Submit assignment The Modal -->
+<div class="modal" id="submitAssingmentModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Submit Assignment</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+       
+         <form id="add_downloadble" method="post" enctype="multipart/form-data" name="upload" action="https://lms.achieversit.com/submitStudentAssignment">
+            <div class="form-group">
+              <input type="hidden" name="aid" value="" id="aid">
+              <label class="control-label">File name* :</label>
+              <input type="text" class="form-control" name="file_name" value="" id="file_name" required="">
+            </div>
+            <div class="form-group mt-2">
+               <label class="control-label">File Description : </label>   
+               <input type="text" class="form-control" name="file_desc" value="" id="file_desc">
+            </div>
+            <div class="form-group mt-2">
+               <label class="control-label">Upload Assignment 
+                <br> 
+                <small style="color:red">Maximum size: 5MB &amp; Only doc, docx, pdf format files.</small> * : </label>
+               <input required="" class="form-control" type="file" name="assignment_file" value="" id="assignment_file">
+            </div> 
+            <div class="form-group mt-2">
+               <button type="button" class="btn btn-success" id="save_assingment">Submit</button> <br>
+               <small id="text-danger">
+                 Note: If you find any problem in submitting the assignment. Please talk to your teacher.
+               </small>
+            </div>
+         </form>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer d-none">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div></main>
+
+<!-- =======================
+Footer START -->
+<div class="refer-earn-banner flex-center ng-scope" ng-hide="is_iframe">
+  <div class="container">
+    <div class="row flex-center">
+      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-6">
+        <div class="refer-announce-img-box">
+          <img src="./AchieversIT - LMS_files/announce.png" alt="annouce" class="refer-announce-img">
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-6">
+        <div class="refer-announce-box">
+          <h3 class="refer-announce-text color-title">Refer and Earn up to ₹3,000 INR</h3>
+                      <a href="https://lms.achieversit.com/#" onclick="return false;" target="_blank" class="btn btn-normal btn-blue btn-lg paid-btn d-banner refer-announce-text" title="Refer any one of your friends &amp; earn money.">₹ Start Getting Paid</a>
+                  </div>
+      </div>
+    </div>
+  </div>
+</div>    <footer class="pt-5">
+        <div class="container-fluid bg-dark">
+            <!-- Row START -->
+            <div class="row g-4">
+
+                <!-- Widget 1 START -->
+                <div class="col-lg-3">
+                    <!-- logo -->
+                    <a class="me-0" href="https://lms.achieversit.com/index.html">
+                        <img class="light-mode-item h-60px" src="./AchieversIT - LMS_files/logo.png" alt="logo">
+                        <img class="dark-mode-item h-60px" src="./AchieversIT - LMS_files/logo.png" alt="logo">
+                    </a>
+                    <p class="my-3">
+                        AchieversIT - Provides a wide group of opportunities for freshers and Experienced candidate who can
+                        develop their skills and build their career opportunities across multiple Companies.</p>
+                    <!-- Social media icon -->
+                    <ul class="list-inline mb-0 mt-3">
+                        <li class="list-inline-item"> <a class="btn btn-white btn-sm shadow px-2 text-facebook" href="https://www.facebook.com/AchieversITTrainings/" target="_blank"><i class="fab fa-fw fa-facebook-f"></i></a> </li>
+                        <li class="list-inline-item"> <a class="btn btn-white btn-sm shadow px-2 text-instagram" href="https://www.instagram.com/Achieversit/" target="_blank"><i class="fab fa-fw fa-instagram"></i></a> </li>
+                        <li class="list-inline-item"> <a class="btn btn-white btn-sm shadow px-2 text-twitter" href="https://twitter.com/AchieversitT" target="_blank"><i class="fab fa-fw fa-twitter"></i></a> </li>
+                        <li class="list-inline-item"> <a class="btn btn-white btn-sm shadow px-2 text-linkedin" href="https://www.linkedin.com/company/achieversit-solutions/?viewAsMember=true" target="_blank"><i class="fab fa-fw fa-linkedin-in"></i></a> </li>
+                        <li class="list-inline-item"> <a class="btn btn-white btn-sm shadow px-2 text-linkedin" href="https://in.pinterest.com/Achieversittrainings/" target="_blank"><i class="fab fa-fw fa-pinterest"></i></a> </li>
+                        <li class="list-inline-item"> <a class="btn btn-white btn-sm shadow px-2 text-linkedin" href="https://www.youtube.com/channel/UCgXhUR82NKEMd3_ZZbefrdA" target="_blank"><i class="fab fa-fw fa-youtube"></i></a> </li>
+                    </ul>
+                </div>
+                <!-- Widget 1 END -->
+
+                <!-- Widget 2 START -->
+                <div class="col-lg-3">
+                    <h5 class="mb-2 mb-md-4">Company</h5>
+                        <ul class="nav flex-column">
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/" target="_blank">About us</a></li>
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/" target="_blank">Contact us</a></li>
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/blogs" target="_blank">News and Blogs</a></li>
+                            <!-- <li class="nav-item"><a class="nav-link" href="#"onclick="return false;"
+                                    target="_blank">Career</a></li> -->
+                        </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="mb-2 mb-md-4">Trending Courses</h5>
+                        <ul class="nav flex-column">
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/java-full-stack-developer-course" target="_blank">Java Fullstack</a></li>
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/python-full-stack-developer-course" target="_blank">Python Fullstack</a></li>
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/ui-development-training-course-institute-in-bangalore" target="_blank">UI Development</a></li>
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/angular-course" target="_blank">Angular</a></li>
+                            <li class="nav-item"><a class="nav-link" href="https://www.achieversit.com/react-js-course" target="_blank">Reactjs</a></li>
+                        </ul>
+                </div>
+                <!-- Widget 2 END -->
+
+                <!-- Widget 3 START -->
+                <div class="col-lg-3">
+                    <h5 class="mb-2 mb-md-4">Contact</h5>
+                    <!-- Time -->
+                    <p class="mb-2">
+                        Toll free:<span class="h6 fw-light ms-2">+91 8151000080 / 8217268018</span>
+                        <span class="d-block small">(9:AM to 8:PM IST)</span>
+                    </p>
+
+                    <p class="mb-0">Email:<span class="h6 fw-light ms-2">trainings@achieversit.com</span></p>
+                    <p class="mb-0">Head Office:<span class="h6 fw-light ms-2">#1, 4th Main Rd, Extension, Ayyappa Layout,
+                            Chandra Layout, Marathahalli, Bengaluru </span></p>
+                    <p class="mb-0">Branches:<span class="h6 fw-light ms-2">Bengaluru | Hyderabad | Chennai | Pune | Mumbai
+                            | Counting+</span></p>
+
+                    <div class="row g-2 mt-2">
+                        <!-- Google play store button -->
+                        <!-- <div class="col-6 col-sm-4 col-md-3 col-lg-6">
+                        <a href="#"> <img src="assets/images/client/google-play.svg" alt=""> </a>
+                    </div> -->
+                        <!-- App store button -->
+                        <!-- <div class="col-6 col-sm-4 col-md-3 col-lg-6">
+                        <a href="#"> <img src="assets/images/client/app-store.svg" alt="app-store"> </a>
+                    </div> -->
+                    </div> <!-- Row END -->
+                </div>
+                <!-- Widget 3 END -->
+            </div><!-- Row END -->
+
+            <!-- Divider -->
+            <hr class="mt-4 mb-0">
+
+            <!-- Bottom footer -->
+            <div class="py-3">
+                <div class="container-fluid px-0">
+                    <div class="d-lg-flex justify-content-between align-items-center py-3 text-center text-md-left">
+                        <!-- copyright text -->
+                        <div class="text-body text-primary-hover"> Copyrights ©2024 AchieversIT. Build by <a href="https://www.paritechsoft.com/" target="_blank" class="text-body">Paritechsoft</a>
+                        </div>
+                        <!-- copyright links-->
+                        <div class="justify-content-center mt-3 mt-lg-0">
+                            <ul class="nav list-inline justify-content-center mb-0">
+                                <!-- <li class="list-inline-item"> -->
+                                <!-- Language selector -->
+                                <!-- <div class="dropup mt-0 text-center text-sm-end">
+                                    <a class="dropdown-toggle nav-link" href="#" role="button" id="languageSwitcher" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-globe me-2"></i>Language
+                                    </a>
+                                    <ul class="dropdown-menu min-w-auto" aria-labelledby="languageSwitcher">
+                                        <li><a class="dropdown-item me-4" href="#"><img class="fa-fw me-2" src="assets/images/flags/uk.svg" alt="">English</a></li>
+                                        <li><a class="dropdown-item me-4" href="#"><img class="fa-fw me-2" src="assets/images/flags/gr.svg" alt="">German </a></li>
+                                        <li><a class="dropdown-item me-4" href="#"><img class="fa-fw me-2" src="assets/images/flags/sp.svg" alt="">French</a></li>
+                                    </ul>
+                                </div> 
+                            </li>-->
+                                <li class="list-inline-item"><a class="nav-link" href="https://www.achieversit.com/terms-of-use" target="_blank">Terms of use</a>
+                                </li>
+                                <li class="list-inline-item"><a class="nav-link pe-0" href="https://www.achieversit.com/privacy-policy" target="_blank">Privacy policy</a>
+                                </li>
+                                <li class="list-inline-item"><a class="nav-link pe-0" href="https://www.achieversit.com/refund-policy" target="_blank">Refund Pollicy</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- =======================
+Footer END -->
+
+<!-- Back to top -->
+<div class="back-top"><i class="bi bi-arrow-up-short position-absolute top-50 start-50 translate-middle"></i></div>
+<!-- base url -->
+<script>
+    var bUrl = "https://lms.achieversit.com/";
+</script>
+<!-- jQuery JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="./AchieversIT - LMS_files/bootstrap.bundle.min.js.download"></script>
+
+<!-- Vendors -->
+<script src="./AchieversIT - LMS_files/tiny-slider.js.download"></script>
+<script src="./AchieversIT - LMS_files/glightbox.js.download"></script>
+<!-- <script src="assets/vendor/purecounterjs/dist/purecounter_vanilla.js"></script> -->
+
+<!-- Template Functions -->
+<!-- <script src="assets/js/functions.js"></script> -->
+<!-- jgrowl Js  -->
+<script src="./AchieversIT - LMS_files/jquery.jgrowl.js.download"></script>
+
+<script src="./AchieversIT - LMS_files/moment.min.js.download"></script>
+<script src="./AchieversIT - LMS_files/fullcalendar.min.js.download"></script>
+<!-- custom js -->
+
+<script src="./AchieversIT - LMS_files/custom.js.download"></script>
+
+<script>
+    function submitFeedback() {
+        // Get form data
+        var formData = {
+            name: $('#name').val(),
+            email: $('#email').val(),
+            message: $('#message').val()
+        };
+
+        // Ajax request
+        $.ajax({
+            type: 'POST',
+            url: 'https://lms.achieversit.com/feedback/store',
+            data: formData,
+            dataType: 'json',
+            success: function (response) {
+                if (response.success) {
+                    alert('Feedback submitted successfully!');
+                    // You can redirect or perform other actions after successful submission
+                    window.location.href = 'https://lms.achieversit.com/feedback/index';
+                } else {
+                    alert('Error submitting feedback. Please try again.');
+                }
+            },
+            error: function () {
+                alert('Error submitting feedback. Please try again.');
+            }
+        });
+    }
+</script>
+
+
+
+</body></html>

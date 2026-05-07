@@ -1,0 +1,23 @@
+/*
+.box{
+position:static;
+left:300px;
+}
+
+.content{
+position:relative;
+bottom :100px;
+left:60px;
+
+.card{
+position:absolute;
+top:0px;
+left:200px;
+}
+
+.parent{
+width:500px;
+height:400px;
+background_color:aqua;
+position:relative;
+*/
